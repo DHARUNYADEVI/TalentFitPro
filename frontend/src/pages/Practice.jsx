@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { QUESTIONS, TEST_SIZE, SECONDS_PER_QUESTION } from "../data/questionBank";
 import { loadPractice, savePractice } from "../utils/storage";
 
@@ -44,19 +44,22 @@ export default function Practice() {
     setMode("test");
   };
 
-  const finish = () => {
-    if (mode !== "test") return;
-    const correct = qs.filter((q, i) => answers[i] === q.answer).length;
-    savePractice({
-      category,
-      correct,
-      total: qs.length,
-      seconds: qs.length * SECONDS_PER_QUESTION - Math.max(left, 0),
-    });
-    const data = loadPractice();
-setAttempts(Array.isArray(data) ? data : []);
-    setMode("result");
-  };
+  const finish = useCallback(() => {
+  if (mode !== "test") return;
+
+  const correct = qs.filter((q, i) => answers[i] === q.answer).length;
+
+  savePractice({
+    category,
+    correct,
+    total: qs.length,
+    seconds: qs.length * SECONDS_PER_QUESTION - Math.max(left, 0),
+  });
+
+  const data = loadPractice();
+  setAttempts(Array.isArray(data) ? data : []);
+  setMode("result");
+}, [mode, qs, answers, category, left]);
 
   useEffect(() => {
     if (mode !== "test") return;
@@ -64,9 +67,15 @@ setAttempts(Array.isArray(data) ? data : []);
     return () => clearInterval(id);
   }, [mode]);
 
-  useEffect(() => {
-    if (mode === "test" && left <= 0) finish();
-  }, [left, mode]); // eslint-disable-line react-hooks/exhaustive-deps
+useEffect(() => {
+  if (mode !== "test" || left > 0) return;
+
+  const timeout = setTimeout(() => {
+    finish();
+  }, 0);
+
+  return () => clearTimeout(timeout);
+}, [left, mode, finish]);
 
   const choose = (opt) => setAnswers((a) => a.map((v, i) => (i === idx ? opt : v)));
 
