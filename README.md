@@ -1,6 +1,6 @@
 # TalentFitPro
 
-![CI](https://github.com/<your-username>/TalentFitPro/actions/workflows/ci.yml/badge.svg)
+[![CI](https://github.com/DHARUNYADEVI/TalentFitPro/actions/workflows/ci.yml/badge.svg)](https://github.com/DHARUNYADEVI/TalentFitPro/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![React](https://img.shields.io/badge/react-19-61DAFB?logo=react&logoColor=black)
