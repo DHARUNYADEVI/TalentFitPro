@@ -145,3 +145,19 @@ Example response:
 - [ ] Interview questions generated from the missing skills
 - [ ] Automated answer scoring evaluated against human interviewer ratings
 - [ ] User accounts and cloud-saved progress
+## Application Screenshots
+
+### Home Page
+![TalentFitPro Home](docs/screenshots/homepage.png)
+
+### Resume Analysis
+![Resume Analysis](docs/screenshots/resume-analysis.png)
+
+### Mock Interview
+![Mock Interview](docs/screenshots/mock-interview.png)
+
+### Dashboard
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Practice
+![Practice](docs/screenshots/practice.png)
